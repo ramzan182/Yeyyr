@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>M Ramzan Sim Data(03481460826)- Modern Dashboard</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  
+  <style>
+    /* ============================================
+      PART 1: THEME & COLOR VARIABLES
+      ============================================
+    */
+    :root {
+      /* Light Mode (Default) */
+      --bg-color: #f4f7f6;
+      --card-bg: rgba(255, 255, 255, 0.65);
+      --primary-text: #1a1a1a;
+      --secondary-text: #555;
+      --accent-color-1: #007bff;
+      --accent-color-2: #6f42c1;
+      --shadow-color: rgba(0, 0, 0, 0.08);
+      --border-color: rgba(255, 255, 255, 0.8);
+      --toggle-bg: #ccc;
+      --toggle-knob: #fff;
+    }
+
+    body.dark-mode {
+      /* Dark Mode */
+      --bg-color: #0d1117;
+      --card-bg: rgba(22, 27, 34, 0.7);
+      --primary-text: #f0f6fc;
+      --secondary-text: #8b949e;
+      --accent-color-1: #00eaff;
+      --accent-color-2: #ff00ff;
+      --shadow-color: rgba(0, 0, 0, 0.4);
+      --border-color: rgba(255, 255, 255, 0.1);
+      --toggle-bg: #333;
+      --toggle-knob: #00eaff;
+    }
+
+    /* ============================================
+      PART 2: GENERAL PAGE STYLING (FIXED)
+      ============================================
+    */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--bg-color);
+      color: var(--primary-text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start; /* Allows scrolling from the top */
+      padding: 2rem 1rem;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      position: relative;
+      /* 'overflow: hidden;' was removed to allow scrolling */
+    }
+    
+    /* Animated Gradient Background */
+    body::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: linear-gradient(
+        -45deg, 
+        var(--accent-color-1), 
+        var(--accent-color-2), 
+        var(--accent-color-1), 
+        var(--accent-color-2)
+      );
+      background-size: 400% 400%;
+      animation: gradient-flow 15s ease infinite;
+      z-index: -1;
+      opacity: 0.15;
+    }
+
+    @keyframes gradient-flow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .container {
+      width: 100%;
+      max-width: 500px;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    
+    /* ============================================
+      PART 3: THEME TOGGLE SWITCH (FIXED)
+      ============================================
+    */
+    .theme-switcher {
+      margin-left: 1rem; /* Space it from the text */
+      flex-shrink: 0;   /* Prevent it from squishing on small screens */
+    }
+    
+    .theme-switcher input { display: none; }
+    
+    .theme-switcher label {
+      cursor: pointer;
+      display: block;
+      width: 50px;
+      height: 28px;
+      background-color: var(--toggle-bg);
+      border-radius: 100px;
+      position: relative;
+      transition: background-color 0.3s ease;
+    }
+    
+    .theme-switcher label::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 22px;
+      height: 22px;
+      background-color: var(--toggle-knob);
+      border-radius: 50%;
+      transition: 0.3s ease;
+    }
+    
+    .theme-switcher input:checked + label {
+      background-color: var(--accent-color-1);
+    }
+    
+    .theme-switcher input:checked + label::after {
+      transform: translateX(22px);
+      background-color: #0d1117;
+    }
+
+    /* ============================================
+      PART 4: HEADER & SMART DASHBOARD (FIXED)
+      ============================================
+    */
+    .dashboard-header {
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1rem;
+      box-shadow: 0 4px 15px var(--shadow-color);
+      width: 100%;
+      
+      /* Use Flexbox to align text (left) and toggle (right) */
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .header-text {
+      text-align: left; /* Aligns clock/date text to the left */
+    }
+    
+    #clock {
+      font-size: 2.25rem;
+      font-weight: 600;
+      line-height: 1.1;
+      color: var(--primary-text);
+    }
+    
+    #date {
+      font-size: 0.9rem;
+      font-weight: 300;
+      color: var(--secondary-text);
+      letter-spacing: 0.5px;
+    }
+
+    .main-heading {
+      text-align: center;
+      font-size: clamp(2rem, 8vw, 2.5rem);
+      font-weight: 600;
+      letter-spacing: 2px;
+      
+      /* Modern Gradient Text */
+      background: linear-gradient(90deg, var(--accent-color-1), var(--accent-color-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-top: 1rem;
+      filter: drop-shadow(0 0 5px var(--shadow-color));
+    }
+
+    /* ============================================
+      PART 5: TOOL CARD GRID
+      ============================================
+    */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      width: 100%;
+    }
+
+    .tool-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      text-decoration: none;
+      color: var(--primary-text);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+      box-shadow: 0 4px 15px var(--shadow-color);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 120px;
+      padding: 0.5rem;
+      text-align: center;
+    }
+
+    .tool-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px var(--shadow-color);
+      border-color: var(--accent-color-1);
+    }
+    
+    .tool-card .fas {
+      font-size: 1.75rem;
+      margin-bottom: 0.75rem;
+      /* Gradient Icon */
+      background: linear-gradient(135deg, var(--accent-color-1), var(--accent-color-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .card-title {
+      font-weight: 600;
+      font-size: 0.9rem;
+      line-height: 1.3;
+    }
+
+    .card-subtitle {
+      font-size: 0.7rem;
+      font-weight: 300;
+      color: var(--secondary-text);
+      margin-top: 2px;
+    }
+
+    /* ============================================
+      PART 6: FOOTER & CHANNEL LINK
+      ============================================
+    */
+    .site-footer {
+      text-align: center;
+    }
+
+    .channel-link {
+      display: inline-block;
+      padding: 12px 30px;
+      background: linear-gradient(90deg, var(--accent-color-1), var(--accent-color-2));
+      color: #fff; /* White text on gradient is more readable */
+      text-decoration: none;
+      font-weight: 600;
+      border-radius: 8px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 5px 15px -5px var(--accent-color-2);
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+    
+    /* Shine effect on hover */
+    .channel-link::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.2);
+      transition: left 0.4s ease;
+      transform: skewX(-20deg);
+    }
+
+    .channel-link:hover::before { left: 100%; }
+    
+    .channel-link:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px -5px var(--accent-color-2);
+    }
+    
+    .footer-credit {
+      margin-top: 1rem;
+      font-size: 0.75rem;
+      color: var(--secondary-text);
+    }
+  </style>
+  </head>
+  <body>
+
+  <div class="container">
+    
+    <header class="dashboard-header">
+      
+      <div class="header-text">
+        <div id="clock">12:00:00</div>
+        <div id="date">Thursday, 23 October 2025</div>
+      </div>
+      
+      <div class="theme-switcher">
+        <input type="checkbox" id="theme-toggle">
+        <label for="theme-toggle"></label>
+      </div>
+
+    </header>
+
+    <h1 class="main-heading">PAK CYBER TOOLS</h1>
+
+    <main class="card-grid">
+      <a href="Ai.html" class="tool-card">
+        <i class="fas fa-robot"></i>
+        <span class="card-title">AI CHAT BOT</span>
+        <span class="card-subtitle">Intelligent Assistant</span>
+      </a>
+      <a href="Operator.html" class="tool-card">
+        <i class="fas fa-signal"></i>
+        <span class="card-title">OPERATOR CHECKER</span>
+        <span class="card-subtitle">Network Insights</span>
+      </a>
+      <a href="Weather.html" class="tool-card">
+        <i class="fas fa-cloud-sun"></i>
+        <span class="card-title">WEATHER CHECKER</span>
+        <span class="card-subtitle">Encrypted Comms</span>
+      </a>
+      <a href="Profile.html" class="tool-card">
+        <i class="fas fa-eye"></i>
+        <span class="card-title">WHATSAPP VIEWER</span>
+        <span class="card-subtitle">Profile Scanner</span>
+      </a>
+      <a href="https://pak-updates.xyz/TikTok" target="_blank" class="tool-card">
+        <i class="fas fa-download"></i>
+        <span class="card-title">TIKTOK DOWNLOADER</span>
+        <span class="card-subtitle">Download Videos Easily</span>
+      </a>
+      <a href="https://www.pak--updates.xyz/Data.html" target="_blank" class="tool-card">
+        <i class="fas fa-database"></i>
+        <span class="card-title">SIM DATABASE</span>
+        <span class="card-subtitle">Check Sim data Instantly</span>
+      </a>
+      <a href="#" class="tool-card">
+        <i class="fas fa-plus"></i>
+        <span class="card-title">NEW TOOL</span>
+        <span class="card-subtitle">Coming Soon</span>
+      </a>
+    </main>
+
+    <footer class="site-footer">
+      <a href="https://whatsapp.com/channel/0029Vb9shWp4o7qPSrCXS603" target="_blank" class="channel-link">Join Channel</a>
+      <p class="footer-credit">© 2025 M Ramzan. All rights reserved.</p>
+    </footer>
+    
+  </div>
+
+  <script>
+    /*
+      ============================================
+      FUNCTION 1: THEME TOGGLER
+      ============================================
+    */
+    (function() {
+      const themeToggle = document.getElementById('theme-toggle');
+      const body = document.body;
+      const savedTheme = localStorage.getItem('theme');
+      
+      // 1. Check for saved preference in localStorage
+      if (savedTheme) {
+        if (savedTheme === 'dark') {
+          body.classList.add('dark-mode');
+          themeToggle.checked = true;
+        }
+      } else {
+        // 2. If no saved theme, check system preference
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (prefersDark) {
+          body.classList.add('dark-mode');
+          themeToggle.checked = true;
+          localStorage.setItem('theme', 'dark');
+        } else {
+          localStorage.setItem('theme', 'light');
+        }
+      }
+
+      // 3. Add event listener for the toggle
+      themeToggle.addEventListener('change', () => {
+        if (themeToggle.checked) {
+          body.classList.add('dark-mode');
+          localStorage.setItem('theme', 'dark');
+        } else {
+          body.classList.remove('dark-mode');
+          localStorage.setItem('theme', 'light');
+        }
+      });
+    })();
+
+    /*
+      ============================================
+      FUNCTION 2: LIVE CLOCK & DATE
+      ============================================
+    */
+    (function() {
+      const clockElement = document.getElementById('clock');
+      const dateElement = document.getElementById('date');
+
+      function updateTime() {
+        const now = new Date();
+
+        // Format Time
+        const hours = String(now.getHours()).padStart(2, '0');
+        const minutes = String(now.getMinutes()).padStart(2, '0');
+        const seconds = String(now.getSeconds()).padStart(2, '0');
+        clockElement.textContent = `${hours}:${minutes}:${seconds}`;
+
+        // Format Date
+        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        // Using 'en-GB' for a more standard date format (DD/MM/YYYY) or 'en-US' (MM/DD/YYYY)
+        // Let's use the long format which is universal.
+        dateElement.textContent = now.toLocaleDateString(undefined, options);
+      }
+
+      // Update time immediately and then every second
+      updateTime();
+      setInterval(updateTime, 1000);
+    })();
+  </script>
+
+</body>
+  </html>
+  
